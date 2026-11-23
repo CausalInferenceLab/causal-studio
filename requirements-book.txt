@@ -13,3 +13,4 @@ graphviz
 econml
 scikit-uplift
 kagglehub
+cvxpy
