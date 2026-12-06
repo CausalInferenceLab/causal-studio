@@ -48,6 +48,10 @@ project:
               file: rdd/02_fuzzy_rdd_en.ipynb
             - file: rdd/02_fuzzy_rdd_ko.ipynb
               hidden: true
+        - title: Propensity Score Matching
+          file: PSM/psm_en.md
+        - file: PSM/psm_ko.md
+          hidden: true
         - title: IPW
           children:
             - title: Basics
