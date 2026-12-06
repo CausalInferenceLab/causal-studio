@@ -10,6 +10,7 @@ statsmodels
 duckdb
 dowhy
 graphviz
+causal-learn
 econml
 scikit-uplift
 kagglehub
