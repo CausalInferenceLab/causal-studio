@@ -1,6 +1,13 @@
 # DID (1) 기획전은 예약을 몇 건 늘렸을까? | DID 기초
 
-> 상태: **초안(제안)** — 목차와 문장은 HJ 검토 후 확정. 렌더 전.
+> 상태: **제작 1차본** (2026-12-07). 대본은 HJ가 다른 세션에서 받은 개선안(원래 흐름 02 정의 → 03 전후 비교, 09 체크리스트 포함)을 바탕으로 확정.
+>
+> **제작 설정**
+> - 음성: ElevenLabs `eleven_multilingual_v2`, 목소리 Anna Kim (`Xb7hH8MSUJpSbSDYk0k2`, 10월 DID 2분 초안과 같음), 속도 0.95, 문단 간격 0.4초 → 9장면 480초
+> - 명령: `SSL_CERT_FILE=/etc/ssl/cert.pem .venv-video/bin/python video.py audio --script narration/NN.txt --output build/audio/NN.mp3 --provider elevenlabs --voice Xb7hH8MSUJpSbSDYk0k2 --speed 0.95 --gap 0.4 --env-file ../../.env` (python.org Python은 인증서 경로 지정 필요)
+> - 화면: 1080p60, 배경 #000, 참여 매장 흰색, 대조군 BLUE_C, 순증분 YELLOW, 경고 RED_B. 한글 Pretendard Variable, 숫자 Charter
+> - 자막: 내레이션은 TTS용 한글 숫자, SRT만 `shared/srt_digits.py`로 아라비아 숫자와 DID 표기로 변환
+> - 장면 06은 A안(식 조립)이 본편, B안(표 채우기)은 `previews/scene_06b_table.py` + `previews/06_net_effect_b.txt`로 비교용
 > 2026-12-06 밤: 다른 세션 제안 중 채택 — 장면 04 '눈금', 07 '600건 더 크게', 08 '겹친 다른 행사' 예시와 반대 사례 데이터, 09 '교재 공식도 이 한 줄', 사전 추세 natural 질감(선택지).
 
 ## The idea
