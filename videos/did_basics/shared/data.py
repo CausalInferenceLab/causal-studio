@@ -44,7 +44,7 @@ PRE_SERIES = {
     "natural": ([4_760, 4_840, 4_790, 4_910, 4_970, 4_880, 4_960, 5_040],
                 [3_750, 3_850, 3_800, 3_900, 3_950, 3_900, 3_950, 4_050]),
 }
-PRE_STYLE = "exact"        # HJ 결정 전 기본값
+PRE_STYLE = "natural"     # HJ 결정 2026-12-06: 실제 데이터처럼 ±20 흔들림
 TREAT_PRE_WEEKLY, CONTROL_PRE_WEEKLY = PRE_SERIES[PRE_STYLE]
 
 CONTROL_POST_WEEKLY = [4_400, 4_600]               # 연말 두 주
