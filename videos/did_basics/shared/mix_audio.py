@@ -49,7 +49,7 @@ def build_bgm(raw, total, out, tmp):
              f"[0:a][1:a]acrossfade=d={FADE}:c1=tri:c2=tri,aformat=channel_layouts=stereo:sample_rates=44100", str(nxt)])
         current = nxt
     run(["ffmpeg", "-y", "-i", str(current), "-af",
-         f"atrim=0:{total:.3f},loudnorm=I={BGM_LUFS}:TP=-20:LRA=7,afade=t=in:d={FADE},afade=t=out:st={total - FADE:.3f}:d={FADE}",
+         f"atrim=0:{total:.3f},loudnorm=I={BGM_LUFS}:TP=-2:LRA=7,afade=t=in:d={FADE},afade=t=out:st={total - FADE:.3f}:d={FADE}",
          "-ar", "44100", "-ac", "2", str(out)])
 
 
