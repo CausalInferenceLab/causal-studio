@@ -1,0 +1,78 @@
+{
+  "sets": {},
+  "psm-naive-confounder": {
+    "question": {
+      "ko": "PT 등록 그룹의 목표 BMI 도달률(50%)이 미등록 그룹(60%)보다 낮습니다. 이 결과만으로 \"PT는 효과가 없다\"고 결론 내리면 안 되는 가장 중요한 이유는 무엇인가요?",
+      "en": "The training group reached the target BMI less often (50%) than the no-training group (60%). What is the main reason we cannot conclude from this alone that personal training does not work?"
+    },
+    "options": [
+      {
+        "ko": "각 그룹이 10명뿐이라 10%p 차이가 통계적으로 유의하지 않을 수 있기 때문입니다.",
+        "en": "With only 10 people per group, a 10-point gap may simply not be statistically significant."
+      },
+      {
+        "ko": "시작 BMI가 PT 등록과 목표 도달 모두에 영향을 줘서 출발선이 달라서입니다.",
+        "en": "Starting BMI affects both sign-up and reaching the target, so the starting lines differ."
+      },
+      {
+        "ko": "PT의 효과는 3개월보다 훨씬 긴 기간이 지나야 BMI 변화로 나타나기 때문입니다.",
+        "en": "The effect of personal training only shows up in BMI after much more than three months."
+      }
+    ],
+    "answer": 1,
+    "explanation": {
+      "ko": "BMI가 높은 사람일수록 PT에 등록했고, BMI가 높을수록 25 미만에 도달하기 어렵습니다. 시작 BMI가 처치와 결과 모두에 영향을 주는 교란변수라서, 단순 비교에는 PT의 효과와 출발선 차이가 섞여 있습니다. 표본이 커져도 이 편향은 사라지지 않습니다.",
+      "en": "People with a higher BMI were more likely to sign up, and a higher BMI makes it harder to get below 25. Starting BMI is a confounder that affects both treatment and outcome, so the simple comparison mixes the training effect with the difference in starting points. A larger sample would not remove this bias."
+    }
+  },
+  "psm-caliper-estimand": {
+    "question": {
+      "ko": "캘리퍼 때문에 시작 BMI가 가장 높은 PT 등록자 3명이 짝을 찾지 못해 빠졌습니다. 짝지은 7쌍에서 구한 +29%p는 누구에 대한 효과인가요?",
+      "en": "Because of the caliper, the three trainees with the highest starting BMI found no partner and were dropped. Whom does the +29 points from the seven matched pairs describe?"
+    },
+    "options": [
+      {
+        "ko": "PT에 등록한 10명 전체에 대한 평균 효과(ATT)",
+        "en": "The average effect on all 10 people who signed up (ATT)"
+      },
+      {
+        "ko": "헬스장 회원 20명 모두에 대한 평균 효과(ATE)",
+        "en": "The average effect on all 20 members of the gym (ATE)"
+      },
+      {
+        "ko": "짝을 찾은 7명에 대한 평균 효과(ATM)",
+        "en": "The average effect on the 7 matched trainees (ATM)"
+      }
+    ],
+    "answer": 2,
+    "explanation": {
+      "ko": "짝을 못 찾은 사람은 분석에서 빠지므로, 캘리퍼를 쓴 뒤의 추정치는 짝을 찾은 사람에 대한 답(ATM)입니다. 이 예시에서 10명 전체의 효과는 +20%p로 더 작습니다. 그래서 보고서에는 짝을 찾은 사람의 수와 빠진 사람이 어떤 사람인지를 함께 적습니다.",
+      "en": "People without a partner drop out, so the estimate after a caliper answers for the matched people (ATM). In this example the effect over all 10 trainees is smaller, +20 points. That is why a report should state how many were matched and who was left out."
+    }
+  },
+  "psm-balance-smd": {
+    "question": {
+      "ko": "매칭을 마친 뒤 확인해 보니, 시작 BMI의 SMD가 0.15로 나왔습니다. 다음에 할 일로 가장 알맞은 것은 무엇인가요?",
+      "en": "After matching, the SMD for starting BMI comes out at 0.15. What is the best next step?"
+    },
+    "options": [
+      {
+        "ko": "짝은 이미 다 지었으니, SMD는 참고만 하고 바로 효과 계산으로 넘어간다.",
+        "en": "The pairs are already formed, so note the SMD and move straight on to the effect."
+      },
+      {
+        "ko": "결과는 보지 않은 채, 성향점수 모형을 고치는 등으로 균형을 다시 맞춘다.",
+        "en": "Without looking at the outcome, rebalance, e.g. by revising the propensity model."
+      },
+      {
+        "ko": "목표 BMI 도달률을 함께 보면서 SMD가 0.1 아래가 될 때까지 캘리퍼를 바꾼다.",
+        "en": "Adjust the caliper while watching the target-BMI rates until the SMD drops below 0.1."
+      }
+    ],
+    "answer": 1,
+    "explanation": {
+      "ko": "SMD가 0.1을 넘으므로 두 집단의 출발선이 아직 충분히 비슷하지 않습니다. 이대로 효과를 계산하면 출발선 차이가 다시 섞입니다. 균형을 맞추는 1~3단계에서는 결과를 보면 안 되므로, 결과를 보며 캘리퍼를 조정하는 방법도 피해야 합니다.",
+      "en": "An SMD above 0.1 means the groups' starting points are not yet similar enough, so estimating the effect now would mix the gap back in. Steps 1 to 3 must not look at the outcome, so tuning the caliper while watching the results is also off limits."
+    }
+  }
+}
