@@ -3,7 +3,8 @@
 > 상태: **제작 1차본** (2026-12-07). 대본은 HJ가 다른 세션에서 받은 개선안(원래 흐름 02 정의 → 03 전후 비교, 09 체크리스트 포함)을 바탕으로 확정.
 >
 > **제작 설정**
-> - 음성: ElevenLabs `eleven_multilingual_v2`, 목소리 Anna Kim (`Xb7hH8MSUJpSbSDYk0k2`, 10월 DID 2분 초안과 같음), 속도 0.95, 문단 간격 0.4초 → 9장면 480초
+> - 음성(최종, HJ 선택 12/7): ElevenLabs `eleven_v3`, 한국어 원어민 목소리 **Jennie** (`z6Kj0hecH20CdetSElRT`), stability 0.0(Creative), 문단마다 `[warm]` 태그, 1.08배속(v3가 speed를 무시해 ffmpeg atempo로 후처리), 문단별 -16 LUFS, 문단 간격 0.4초 → 본편 457.5초. 도구 = `shared/tts_v3.py`
+> - ⚠️ 첫 버전의 `Xb7hH8MSUJpSbSDYk0k2`는 "Anna Kim" 주석과 달리 한국어 목소리 목록에 없는 ID(영어 원어민 추정) — 한국어가 어색했던 원인. 진짜 Anna Kim = `uyVNoMrnUku1dZyVEXwD`. 팀 기본 목소리 `7Nah3cbXKVmGX7gQUuwz` = Joon Park
 > - 명령: `SSL_CERT_FILE=/etc/ssl/cert.pem .venv-video/bin/python video.py audio --script narration/NN.txt --output build/audio/NN.mp3 --provider elevenlabs --voice Xb7hH8MSUJpSbSDYk0k2 --speed 0.95 --gap 0.4 --env-file ../../.env` (python.org Python은 인증서 경로 지정 필요)
 > - 화면: 1080p60, 배경 #000, 참여 매장 흰색, 대조군 BLUE_C, 순증분 YELLOW, 경고 RED_B. 한글 Pretendard Variable, 숫자 Charter
 > - 자막: 내레이션은 TTS용 한글 숫자, SRT만 `shared/srt_digits.py`로 아라비아 숫자와 DID 표기로 변환
