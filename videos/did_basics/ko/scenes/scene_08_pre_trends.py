@@ -55,7 +55,7 @@ class PreTrends(BasicsScene):
         with self.clock.beat():
             self.play(FadeOut(VGroup(*self.mobjects)), run_time=0.9)
             self.play(Create(rule), FadeIn(weeks), FadeIn(unit), run_time=1.0)
-            self.play(Create(split), FadeIn(start_tag), FadeIn(top_text("기획전 전 여덟 주를 펼쳐 보면", 34)), run_time=1.0)
+            self.play(Create(split), FadeIn(start_tag), FadeIn(top_text("기획전 전 8주를 펼쳐 보면", 34)), run_time=1.0)
             self.wait(2.0)
             seen = label("기획전 전: 볼 수 있다", 26, INK).move_to(at((XS[0] + XS[7]) / 2, 0.2))
             unseen = VGroup(label("?", 48, INK, BOLD), label("참여하지 않았더라면:\n볼 수 없다", 22, MUTED)).arrange(DOWN, buff=0.15)
@@ -81,6 +81,7 @@ class PreTrends(BasicsScene):
             self.play(Create(gaps, lag_ratio=0.15), FadeIn(steady), run_time=1.6)
             self.wait(3.5)
             self.play(Create(post_c), Create(post_t), run_time=1.4)
+            self.cue("swoosh")
             self.play(Create(cf), run_time=1.0)
 
         broken = series(BROKEN_PRE_WEEKLY, 0, WARN, dashed=True)

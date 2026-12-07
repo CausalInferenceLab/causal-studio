@@ -10,9 +10,9 @@ from videos.did_basics.shared.data import (
     CONTROL_AFTER, CONTROL_BEFORE, CONTROL_CHANGE, NET_EFFECT, TREAT_AFTER, TREAT_BEFORE, TREAT_CHANGE, WITHOUT_PROMO,
 )
 from videos.did_basics.ko.scenes.scene_05_parallel_trends import parallel_mark
-from videos.did_basics.shared.common import rides
+from videos.did_basics.shared.common import cf_tag, rides
 
-SHRINK = 0.5
+SHRINK = 0.6
 TOP = at(0.0, 2.15)
 
 
@@ -23,6 +23,19 @@ def chart_state(c):
     lifted = measure(TREAT_BEFORE, WITHOUT_PROMO, CONTROL)
     path, point = c.counterfactual
     return VGroup(c.frame, c.treated, c.control, growth, lifted, path, point)
+
+
+def split_chart(c, chart, effect):
+    """핵심(선·점·숫자·변화량)과 보조 라벨(매장 이름·메모·단위·날짜)로 나눈다. 축소할 때 보조 라벨은 지운다."""
+    growth, lifted, path, point = chart[3], chart[4], chart[5], chart[6]
+    core = VGroup(c.treated_line, c.treated_from, c.treated_to, c.control_line, c.control_from, c.control_to,
+                  growth[0], growth[1][0], growth[1][1], lifted, path, point, effect[0], effect[1][0], effect[1][1])
+    extras = VGroup(c.frame, c.treated_name, c.control_name, growth[1][2], effect[1][2])
+    return core, extras
+
+
+def shrink(core):
+    return core.scale(SHRINK).to_edge(UP, buff=0.35)
 
 
 def token(text, color=INK, size=46):
@@ -44,7 +57,8 @@ def final_layout():
     c = Chart()
     chart = chart_state(c)
     effect = measure(WITHOUT_PROMO, TREAT_AFTER, EFFECT, note="순증분", note_side=UP)
-    group = VGroup(chart, effect).scale(SHRINK).move_to(TOP)
+    core, _ = split_chart(c, chart, effect)
+    group = shrink(core)
     row, result = formula_parts()
     first, second = VGroup(*row[0:5]), VGroup(*row[6:11])
     b1, b2 = Brace(first, DOWN, color=INK), Brace(second, DOWN, color=CONTROL)
@@ -66,7 +80,7 @@ class NetEffect(BasicsScene):
         c = self.chart
         chart = chart_state(c)
         path, point = c.counterfactual
-        tag = label("참여하지 않았더라면", 24, INK).next_to(point, DOWN, buff=0.2).shift(LEFT * 0.4)
+        tag = cf_tag(point)
         marks = VGroup(parallel_mark(rides(BEFORE_X, TREAT_BEFORE), rides(AFTER_X, WITHOUT_PROMO), INK),
                        parallel_mark(c.control_line.get_start(), c.control_line.get_end(), CONTROL))
         title = top_text("평행추세 가정", 40, INK, BOLD)
@@ -82,18 +96,21 @@ class NetEffect(BasicsScene):
             self.play(FadeIn(line, shift=DOWN * 0.1), run_time=0.9)
 
         target = final_layout()
-        group = VGroup(chart, effect)
+        core, extras = split_chart(c, chart, effect)
         row, result = formula_parts()
         sources = [c.treated_to[1], c.treated_from[1], c.control_to[1], c.control_from[1]]
         with self.clock.beat():
-            self.play(FadeOut(line), group.animate.scale(SHRINK).move_to(TOP), run_time=1.2)
+            self.play(FadeOut(line), FadeOut(extras), run_time=0.6)
+            self.play(core.animate.scale(SHRINK).to_edge(UP, buff=0.35), run_time=1.0)
             frame = VGroup(row[0], row[2], row[4], row[5], row[6], row[8], row[10])
             self.play(FadeIn(frame), run_time=0.7)
             for src, dst in zip(sources, (row[1], row[3], row[7], row[9])):
-                self.play(TransformFromCopy(src, dst, path_arc=-0.6), run_time=0.9)
+                self.play(TransformFromCopy(src, dst, path_arc=-0.6), run_time=0.8)
+                self.cue("pop")
             self.wait(1.0)
             self.play(FadeIn(result[:4], shift=UP * 0.1), run_time=0.9)
             self.play(FadeIn(result[4:], shift=UP * 0.1), run_time=0.7)
+            self.cue("chime")
 
         braces = target["braces"]
         with self.clock.beat():

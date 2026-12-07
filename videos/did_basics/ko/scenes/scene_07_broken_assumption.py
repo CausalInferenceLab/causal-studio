@@ -15,12 +15,21 @@ from videos.did_basics.ko.scenes.scene_06_net_effect import final_layout
 X0, X1, SY = -1.2, 3.0, -3.55
 
 
+def step_to(scene, g, target, step_time=0.3):
+    """조절 막대를 100건씩 움직이며 매 칸 틱 소리 위치를 기록한다."""
+    current = round(g.get_value())
+    step = 100 if target > current else -100
+    for value in range(current + step, target + step, step):
+        scene.cue("tick")
+        scene.play(g.animate.set_value(value), run_time=step_time)
+
+
 def slider_x(g):
     return X0 + (g - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN) * (X1 - X0)
 
 
 def did_box():
-    box = VGroup(label("디아이디의 답", 22, MUTED), numeral(NET_EFFECT, 34, INK)).arrange(DOWN, buff=0.12)
+    box = VGroup(label("DID의 답", 22, MUTED), numeral(NET_EFFECT, 34, INK)).arrange(DOWN, buff=0.12)
     frame = RoundedRectangle(width=box.width + 0.5, height=box.height + 0.35, corner_radius=0.12,
                              color=MUTED, stroke_width=2).move_to(box)
     return VGroup(frame, box).move_to(at(-5.45, 1.85))
@@ -91,13 +100,13 @@ class BrokenAssumption(BasicsScene):
         did = did_box()
         with self.clock.beat():
             self.play(FadeIn(did), run_time=0.7)
-            self.play(g.animate.set_value(1_600), run_time=2.5)
+            step_to(self, g, 1_600)
             self.wait(4.5)
-            self.play(g.animate.set_value(SLIDER_MAX), run_time=2.0)
+            step_to(self, g, SLIDER_MAX)
 
         gap = gap_text().next_to(did, RIGHT, buff=0.35)
         with self.clock.beat():
-            self.play(g.animate.set_value(1_600), run_time=1.5)
+            step_to(self, g, 1_600)
             self.play(FadeIn(gap, shift=UP * 0.1), run_time=0.8)
             self.wait(4.0)
             self.play(FadeTransform(question, top_text("답은 가정만큼만 정확하다", 36, INK, BOLD)), run_time=0.9)

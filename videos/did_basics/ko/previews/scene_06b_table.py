@@ -6,6 +6,7 @@ from manim import (
 from videos.did_basics.shared.common import (
     AFTER_X, BEFORE_X, BOLD, CONTROL, EFFECT, INK, MUTED, BasicsScene, at, label, measure, numeral, rides, top_text,
 )
+from videos.did_basics.shared.common import cf_tag
 from videos.did_basics.shared.data import TREAT_AFTER, TREAT_BEFORE, WITHOUT_PROMO
 from videos.did_basics.ko.scenes.scene_05_parallel_trends import parallel_mark
 from videos.did_basics.ko.scenes.scene_06_net_effect import SHRINK, TOP, chart_state, token
@@ -26,7 +27,7 @@ class NetEffectTable(BasicsScene):
         c = self.chart
         chart = chart_state(c)
         path, point = c.counterfactual
-        tag = label("참여하지 않았더라면", 24, INK).next_to(point, DOWN, buff=0.2).shift(LEFT * 0.4)
+        tag = cf_tag(point)
         marks = VGroup(parallel_mark(rides(BEFORE_X, TREAT_BEFORE), rides(AFTER_X, WITHOUT_PROMO), INK),
                        parallel_mark(c.control_line.get_start(), c.control_line.get_end(), CONTROL))
         title = top_text("평행추세 가정", 40, INK, BOLD)

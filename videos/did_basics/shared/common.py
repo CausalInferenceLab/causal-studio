@@ -4,6 +4,7 @@
 한글은 Pretendard Variable, 숫자는 Charter(라이닝 숫자 세리프).
 """
 from inspect import getfile
+import json
 from pathlib import Path
 
 import numpy as np
@@ -57,12 +58,12 @@ def rides(x, value):
     return at(x, vy(value))
 
 
-def endpoint(x, value, color=INK, *, hollow=False, side=None, size=36, text=None):
+def endpoint(x, value, color=INK, *, hollow=False, side=None, size=36, text=None, buff=0.18):
     point = Dot(rides(x, value), radius=0.075, color=color)
     if hollow:
         point.set_fill(BACKGROUND, opacity=1).set_stroke(color, width=2.6)
     side = side if side is not None else (LEFT if x <= BEFORE_X else RIGHT)
-    number = (text if text is not None else numeral(value, size=size, color=color)).next_to(point, side, buff=0.18)
+    number = (text if text is not None else numeral(value, size=size, color=color)).next_to(point, side, buff=buff)
     return VGroup(point, number).set_z_index(3)
 
 
@@ -91,7 +92,7 @@ def measure(low, high, color, *, x=MEASURE_X, sign=True, size=44, note=None, not
 def estimate(value, color=INK, *, text=None):
     path = DashedLine(rides(BEFORE_X, TREAT_BEFORE), rides(AFTER_X, value),
                       dash_length=0.16, dashed_ratio=0.55, color=color, stroke_width=3.4)
-    point = endpoint(AFTER_X, value, color, hollow=True, text=text)
+    point = endpoint(AFTER_X, value, color, hollow=True, text=text, buff=0.34)   # 점선 끝 숫자는 점선에서 더 띄운다
     if 0 < TREAT_AFTER - value < 700:          # 실제 12,000 라벨과 붙지 않게 살짝 내린다
         point[1].shift(DOWN * 0.2 * (700 - (TREAT_AFTER - value)) / 700)
     return path, point
@@ -146,8 +147,22 @@ class BasicsScene(Scene):
         edition = Path(getfile(type(self))).resolve().parents[1]
         path = edition / "build" / "audio" / f"{self.script}.timings.json"
         self.clock = BeatClock(self, path, self.preview_durations)
+        self.cues = []
         self.animate_explanation()
         self.clock.finish(tail=self.tail)
+        sfx = edition / "build" / "sfx"
+        sfx.mkdir(parents=True, exist_ok=True)
+        (sfx / f"{self.script}.json").write_text(json.dumps({"script": self.script, "cues": self.cues}, ensure_ascii=False, indent=1))
+
+    def cue(self, name):
+        """효과음 위치 기록(장면 시작 기준 초). 합본 뒤 mix_audio가 이 시각에 효과음을 넣는다."""
+        self.cues.append({"t": round(self.renderer.time, 3), "sfx": name})
 
     def animate_explanation(self):
         raise NotImplementedError
+
+
+def cf_tag(point):
+    """'참여하지 않았더라면' 라벨: 점선 끝 숫자 아래, 점선에서 떨어진 쪽(오른쪽)에 둔다."""
+    # 점선 오른쪽 끝 아래 빈 공간 (오른쪽의 +1,000 괄호, 위의 11,000 숫자와 겹치지 않게)
+    return label("참여하지 않았더라면", 24, INK).move_to(at(AFTER_X - 1.1, vy(WITHOUT_PROMO) - 0.72))

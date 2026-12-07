@@ -1,6 +1,7 @@
 import numpy as np
 from manim import FadeTransform, DOWN, LEFT, RIGHT, UP, Create, DashedLine, DoubleArrow, FadeIn, FadeOut, Indicate, Line, Transform, TransformFromCopy, VGroup
 
+from videos.did_basics.shared.common import cf_tag
 from videos.did_basics.shared.common import (
     AFTER_X, BEFORE_X, BOLD, CONTROL, INK, MEASURE_X, MUTED, BasicsScene, at, label, measure, rides, top_text,
 )
@@ -51,11 +52,12 @@ class ParallelTrends(BasicsScene):
         with self.clock.beat():
             self.wait(1.0)
             self.play(Create(guide), run_time=0.7)
+            self.cue("swoosh")
             self.play(TransformFromCopy(slope, moved), TransformFromCopy(growth, lifted), run_time=2.2)
             self.wait(2.0)
             self.play(FadeIn(point, scale=0.8), run_time=0.7)
             self.play(Create(path), FadeOut(moved), FadeOut(guide), run_time=1.2)
-            tag = label("참여하지 않았더라면", 24, INK).next_to(point, DOWN, buff=0.2).shift(LEFT * 0.4)
+            tag = cf_tag(point)
             self.play(FadeIn(tag), run_time=0.6)
 
         marks = VGroup(
