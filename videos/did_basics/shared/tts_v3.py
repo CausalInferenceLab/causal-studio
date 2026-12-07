@@ -10,6 +10,7 @@ usage:
       --output build/audio/01_opening.mp3 --env-file ../../.env
 """
 import argparse
+import math
 import json
 import subprocess
 import tempfile
@@ -103,10 +104,13 @@ def main():
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(joined)])
         run(["ffmpeg", "-y", "-i", str(joined), "-c:a", "libmp3lame", "-b:a", "192k", str(output)])
 
+    actual = math.floor(duration(output) * 1000) / 1000      # 자막 검증: 문단 끝이 음성 길이를 넘으면 안 된다
+    chunks[-1]["end"] = min(chunks[-1]["end"], actual)
+    chunks[-1]["duration"] = round(chunks[-1]["end"] - chunks[-1]["start"], 3)
     meta = dict(provider="elevenlabs", voice=args.voice, modelId=args.model, outputFormat="mp3",
                 scriptPath=args.script, outputPath=str(output), speed=args.tempo, gap=args.gap,
                 voiceSettings={"stability": args.stability}, tag=args.tag, tempo=args.tempo, lufs=args.lufs,
-                totalDuration=round(max(duration(output), cursor), 3), chunkCount=len(chunks), chunks=chunks)
+                totalDuration=actual, chunkCount=len(chunks), chunks=chunks)
     output.with_suffix(".timings.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(output)
 
