@@ -1,0 +1,78 @@
+{
+  "sets": {},
+  "cuped-chance-imbalance": {
+    "question": {
+      "ko": "Bing 실험에서 응답이 지연된 B 집단은 실험을 시작하기 전부터 CTR이 A보다 5%p 높았습니다. 이 차이를 가장 잘 설명하는 것은 무엇일까요?",
+      "en": "In the Bing experiment, group B (delayed responses) already had a CTR 5%p higher than A before the experiment started. What best explains this gap?"
+    },
+    "options": [
+      {
+        "ko": "배정 과정에 오류가 있어 B에 활동적인 사용자가 몰렸다",
+        "en": "The assignment was flawed, so active users piled into B"
+      },
+      {
+        "ko": "무작위로 나눠도 표본이 적으면 우연히 생길 수 있다",
+        "en": "Small random splits can differ by chance alone"
+      },
+      {
+        "ko": "응답 지연의 영향이 실험 전 CTR에까지 미쳤다",
+        "en": "The response delay also affected the pre-experiment CTR"
+      }
+    ],
+    "answer": 1,
+    "explanation": {
+      "ko": "무작위 배정은 평균적으로 두 집단을 같게 만들 뿐, 한 번 나눈 결과까지 똑같다고 보장하지는 않습니다. 특히 표본이 적을수록 이런 우연한 편차가 커집니다. 실험 전 CTR은 지연된 화면을 보여주기 전에 측정한 값이라 응답 지연의 영향을 받을 수 없고, 이 정도 차이만으로 배정 오류라고 단정할 수도 없습니다.",
+      "en": "Random assignment makes the groups equal on average, but it does not guarantee that any single split is identical; the smaller the sample, the larger these chance differences. Pre-experiment CTR was measured before the delayed page was shown, so the delay cannot affect it, and a gap of this size alone is not evidence of a broken assignment."
+    }
+  },
+  "cuped-pre-treatment-covariate": {
+    "question": {
+      "ko": "Bing의 응답 지연 실험에서 실험 중 사용자별 CTR($Y$)에 CUPED를 적용하려고 합니다. 효과 추정을 왜곡하지 않으면서 분산을 가장 많이 줄일 수 있는 보정 변수 $X$는 무엇일까요?",
+      "en": "You want to apply CUPED to each user's in-experiment CTR ($Y$) in Bing's response-delay experiment. Which covariate $X$ reduces variance the most without distorting the effect estimate?"
+    },
+    "options": [
+      {
+        "ko": "실험 기간 중 측정한 사용자별 클릭 수 (실험 중 CTR과 상관이 가장 높음)",
+        "en": "Each user's clicks measured during the experiment (most correlated with in-experiment CTR)"
+      },
+      {
+        "ko": "실험 배정 직전 2주간 측정한 사용자별 CTR",
+        "en": "Each user's CTR over the 2 weeks before assignment"
+      },
+      {
+        "ko": "실험 배정 전에 무작위로 부여한 사용자 번호",
+        "en": "A random number given to each user before assignment"
+      }
+    ],
+    "answer": 1,
+    "explanation": {
+      "ko": "보정 변수는 배정 전에 확정되어 처치의 영향을 받지 않아야 하고, $Y$와의 상관 $\\rho$가 클수록 분산이 많이 줄어듭니다. 실험 중 클릭 수는 응답 지연의 효과까지 담고 있어 효과 일부를 함께 빼 버리고, 무작위 번호는 $\\rho \\approx 0$이라 분산이 거의 줄지 않습니다.",
+      "en": "The covariate must be fixed before assignment so treatment cannot affect it, and the larger its correlation $\\rho$ with $Y$, the more variance it removes. In-experiment clicks already carry part of the response delay's effect, so adjusting for them subtracts some of the effect itself; a random number has $\\rho \\approx 0$, so it removes almost no variance."
+    }
+  },
+  "cuped-correlation-sample-size": {
+    "question": {
+      "ko": "실험 전 CTR($X$)과 실험 중 CTR($Y$)의 상관계수가 $\\rho = 0.5$입니다. CUPED를 적용하면, 같은 효과를 검출하는 데 필요한 표본은 원래의 약 몇 %가 될까요?",
+      "en": "The correlation between pre-experiment CTR ($X$) and in-experiment CTR ($Y$) is $\\rho = 0.5$. After applying CUPED, roughly what percentage of the original sample is needed to detect the same effect?"
+    },
+    "options": [
+      {
+        "ko": "약 50%",
+        "en": "About 50%"
+      },
+      {
+        "ko": "약 75%",
+        "en": "About 75%"
+      },
+      {
+        "ko": "약 25%",
+        "en": "About 25%"
+      }
+    ],
+    "answer": 1,
+    "explanation": {
+      "ko": "보정 후 분산은 $1-\\rho^2 = 0.75$만큼 남고, 필요한 표본 수 $n$은 분산 $\\sigma^2$에 비례하므로 표본도 약 75%가 필요합니다. 50%는 $\\rho$를 그대로 감소율로 본 경우이고, 25%는 남는 분산을 $\\rho^2$로 착각한 경우입니다.",
+      "en": "After adjustment, $1-\\rho^2 = 0.75$ of the variance remains, and the required sample size $n$ is proportional to the variance $\\sigma^2$, so about 75% of the sample is needed. 50% treats $\\rho$ itself as the reduction rate, and 25% mistakes $\\rho^2$ for the remaining variance."
+    }
+  }
+}
