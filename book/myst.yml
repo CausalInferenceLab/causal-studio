@@ -74,6 +74,8 @@ project:
           file: policy_learning/policy_learning_en.ipynb
         - file: policy_learning/policy_learning_ko.ipynb
           hidden: true
+        - title: Beyond DID
+          file: did/did_ko.ipynb
 
     - title: 🎬 Videos
       file: videos_en.md
