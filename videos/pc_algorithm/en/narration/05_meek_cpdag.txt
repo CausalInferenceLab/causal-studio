@@ -1,0 +1,16 @@
+The last step: applying Meek rules. Three undirected lines remain: visitors and sales, and the two lines from year-end.
+
+Let's start with visitors and sales.
+If the arrow pointed from sales to visitors, visitors would become a collider where ads and sales converge.
+But ads and sales became independent by fixing visitors. Visitors is in their sepset, so we already decided it's not a collider.
+That's a contradiction, so the direction has to go from visitors to sales.
+This rule, using arrows already drawn to set the next direction, is called a Meek rule.
+
+The two lines from year-end are never decided.
+Whether year-end is a common cause of both, or there's a chain from ads through year-end to natural demand, the data alone can't tell them apart.
+Either way, fixing year-end makes ads and natural demand independent.
+The only thing ruled out is both flowing into year-end as a collider. If that were the case, ads and natural demand would have moved separately from the start.
+
+So the result of PC is a graph that mixes arrows and undirected lines. This is called a CPDAG.
+It isn't a single correct graph, but a set of candidate graphs that fit the data.
+An undirected line isn't a failure. It's an honest sign that the data can't decide here.

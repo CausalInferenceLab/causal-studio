@@ -1,0 +1,15 @@
+The third step is checking colliders. How do we set directions? The collider we saw earlier is the key.
+
+Let's look at ads, visitors, and natural demand in the skeleton.
+Ads and natural demand are connected through visitors, but there's no direct line between them.
+
+If this were a chain or a fork, the two would have become independent only by fixing visitors, the one in the middle. Then visitors would have to be in the sepset.
+But looking at the record, what separated them was year-end. Visitors is not in the sepset.
+
+Only one possibility remains: a collider.
+So we draw arrows from ads to visitors, and from natural demand to visitors.
+
+In fact, if we fix visitors along with year-end, the correlation between ads and natural demand comes back.
+The collider property we saw earlier, that fixing the middle actually connects them, shows up in the data just the same.
+
+For the other three-variable combinations, the middle variable is in the sepset, so they are not colliders.

@@ -1,0 +1,18 @@
+To recover a graph from data, we first need to understand the opposite direction. If the shape of the graph is different, the way the variables move together is different too. Moving together means that when one is large, the other tends to be large, or small.
+There are only three ways three variables can connect.
+
+First, the chain.
+Ads increase visitors, and visitors increase sales.
+If we fix visitors, the one in the middle, ads and sales no longer move together.
+
+Second, the fork.
+Year-end increases both ads and natural demand.
+So ads and natural demand move together, but if we fix year-end, that relationship disappears.
+
+Third, the collider.
+Ads and natural demand both flow into visitors. It's a shape where arrows converge on one variable.
+Here, the opposite happens. Two causes with no other connection normally move separately, but if we fix visitors, a correlation actually appears.
+If visitors went up by a hundred and fifty percent and we didn't run many ads, natural demand must have been high.
+
+In short, chains and forks break when you fix the middle, and colliders connect when you fix the middle.
+This one difference becomes the key to setting arrow directions later.
