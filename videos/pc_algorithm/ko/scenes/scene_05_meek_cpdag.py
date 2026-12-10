@@ -49,7 +49,7 @@ class Scene05MeekCpdag(Scene):
     """
     Scene 05: Meek rule and CPDAG (4단계, 최종 산출물)
     스크립트: videos/pc_algorithm/ko/narration/05_meek_cpdag.txt
-    참조 ipynb: 02_pc_algorithm_ko cells 20, 22
+    참조 ipynb: 02_pc_algorithm_ko cells 21, 23
     직전 Scene04 끝 화면(T → V ← D, sepset 기록)에서 이어받는다.
 
     Beats: 1 남은 선 세 개 / 2 Y → V 가정의 모순 → V → Y (Meek)

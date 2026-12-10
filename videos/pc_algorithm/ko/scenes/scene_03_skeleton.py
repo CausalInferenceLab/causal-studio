@@ -27,7 +27,7 @@ AUDIO = Path(__file__).resolve().parents[1] / "build" / "audio" / "03_skeleton.t
 GRAPH_CENTER = LEFT * 3.0 + DOWN * 0.1
 LEDGER_X = 3.4
 
-# Deletion order and sepsets from the notebook (02_pc_algorithm_ko, cells 14-15).
+# Deletion order and sepsets from the notebook (02_pc_algorithm_ko, cells 15-16).
 # Each entry also names the spoken phrase that triggers it.
 REMOVALS = [
     ("C", "Y", ["V"], 3, "연말과 매출이"),
@@ -51,7 +51,7 @@ class Scene03Skeleton(Scene):
     """
     Scene 03: skeleton (네 단계 소개, 모두 잇고 하나씩 지우기)
     스크립트: videos/pc_algorithm/ko/narration/03_skeleton.txt
-    참조 ipynb: book/causal_discovery/02_pc_algorithm_ko.ipynb §2 1~2단계 (cells 13-16)
+    참조 ipynb: book/causal_discovery/02_pc_algorithm_ko.ipynb §2 1~2단계 (cells 14-17)
 
     Beats (03_skeleton.timings.json):
       1 네 단계 목록 → 1, 2단계 강조 → 노드 5개, 선 10개

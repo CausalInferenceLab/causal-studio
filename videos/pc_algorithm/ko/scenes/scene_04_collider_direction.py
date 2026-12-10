@@ -30,7 +30,7 @@ class Scene04ColliderDirection(Scene):
     """
     Scene 04: collider direction (3단계: sepset으로 콜라이더 찾기)
     스크립트: videos/pc_algorithm/ko/narration/04_collider_direction.txt
-    참조 ipynb: 02_pc_algorithm_ko cells 18-20, cell 11 (T, D | C, V 상관 되살아남)
+    참조 ipynb: 02_pc_algorithm_ko cells 19-21, cell 12 (T, D | C, V 상관 되살아남)
     직전 Scene03 끝 화면(뼈대 + sepset 기록)에서 이어받는다.
 
     Beats: 1 3단계 제목 / 2 T – V – D 주목 / 3 기록에 V 없음 / 4 화살표
