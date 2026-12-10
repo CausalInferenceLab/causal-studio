@@ -52,7 +52,7 @@ KEYS = ["C", "T", "D", "V", "Y"]
 
 
 def sample_rows(k=5):
-    """First rows of the notebook data (02_pc_algorithm_en cell 7, seed 0)."""
+    """First rows of the notebook data (02_pc_algorithm_en cell 8, seed 0)."""
     rng = np.random.default_rng(0)
     n = 5000
     C = rng.binomial(1, 1 / 6, size=n)
@@ -100,7 +100,7 @@ class Scene01Hook(Scene):
     """
     Scene 01: hook (그래프는 누가 그려 줬을까?)
     스크립트: videos/pc_algorithm/en/narration/01_hook.txt
-    참조 ipynb: book/causal_discovery/02_pc_algorithm_en.ipynb 들어가며 (cells 1-3), 데이터 cell 7
+    참조 ipynb: book/causal_discovery/02_pc_algorithm_en.ipynb 들어가며 (cells 3-5), 데이터 cell 8
 
     Beats: 1 인과 그래프 / 2 그래프 → 효과 / 3 누가 그렸나 / 4 두 갈래 → PC 알고리즘
            5 쇼핑몰 변수 다섯과 진짜 관계 / 6 데이터만 보고 찾기

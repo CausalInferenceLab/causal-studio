@@ -31,7 +31,7 @@ class Scene06HiddenConfounder(Scene):
     """
     Scene 06: hidden confounder and wrap-up
     스크립트: videos/pc_algorithm/ko/narration/06_hidden_confounder.txt
-    참조 ipynb: 02_pc_algorithm_ko cells 24-25, 30-33 (C 없이 PC: T–D, T–V, D–V, V–Y 모두 무방향)
+    참조 ipynb: 02_pc_algorithm_ko cells 25-26, 31-34 (C 없이 PC: T–D, T–V, D–V, V–Y 모두 무방향)
     직전 Scene05 끝 화면(CPDAG)에서 이어받는다.
 
     Beats: 1 가정 / 2 C를 기록하지 않음 / 3 가짜 선, 방향 소실 
