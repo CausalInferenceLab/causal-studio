@@ -1,0 +1,51 @@
+{
+  "sets": {},
+  "pc-collider-conditioning": {
+    "question": {
+      "ko": "연말 여부(C)를 이미 고정해서 광고(T)와 자연 수요(D)가 독립인 상태입니다. 여기에 방문자(V)까지 고정하면 T와 D는 어떻게 될까요?",
+      "en": "With year-end season (C) held fixed, ads (T) and natural demand (D) are independent. What happens to T and D if we also hold visitors (V) fixed?"
+    },
+    "options": [
+      {"ko": "계속 독립이다", "en": "They stay independent"},
+      {"ko": "다시 상관이 생긴다", "en": "They become correlated again"},
+      {"ko": "독립 관계가 더 강해진다", "en": "Their independence gets even stronger"}
+    ],
+    "answer": 1,
+    "explanation": {
+      "ko": "V는 T와 D의 공통 결과(collider)입니다. collider를 고정하면 닫혀 있던 경로가 열려, 원래 독립이던 두 원인 사이에 상관이 생깁니다(explaining away).",
+      "en": "V is a common effect (collider) of T and D. Conditioning on a collider opens a blocked path, so two otherwise independent causes become correlated (explaining away)."
+    }
+  },
+  "pc-pvalue-meaning": {
+    "question": {
+      "ko": "표본이 100개뿐인 데이터에서 $X \\perp Y \\mid S$ 검정의 p값이 0.30이 나왔습니다. 올바른 해석은 무엇일까요?",
+      "en": "With only 100 samples, a test of $X \\perp Y \\mid S$ returns p = 0.30. What is the correct reading?"
+    },
+    "options": [
+      {"ko": "관계를 주장할 증거가 부족하다", "en": "Not enough evidence of a relationship"},
+      {"ko": "X와 Y 사이에 관계가 전혀 없다", "en": "X and Y have no relationship at all"},
+      {"ko": "X와 Y가 독립일 확률이 30%다", "en": "There is a 30% chance X and Y are independent"}
+    ],
+    "answer": 0,
+    "explanation": {
+      "ko": "p > 0.05는 독립을 증명하지 않습니다. 관계가 있다고 말할 만큼 증거가 없다는 뜻일 뿐이며, 표본이 작으면 진짜 관계도 놓쳐 실제 있는 선을 지울 수 있습니다.",
+      "en": "p > 0.05 does not prove independence. It only says the evidence is too weak to claim a relationship; with a small sample, PC can miss a real dependence and delete a true edge."
+    }
+  },
+  "pc-undirected-edge": {
+    "question": {
+      "ko": "PC 결과에서 C – T가 방향 없이 남은 가장 큰 이유는 무엇일까요?",
+      "en": "Why does C – T stay undirected in the PC output?"
+    },
+    "options": [
+      {"ko": "표본 5,000개로는 검정력이 부족해서", "en": "5,000 samples give too little test power"},
+      {"ko": "C와 T 사이의 상관이 너무 약해서", "en": "The correlation between C and T is too weak"},
+      {"ko": "여러 후보가 같은 독립성을 만들어서", "en": "Several graphs fit the same independences"}
+    ],
+    "answer": 2,
+    "explanation": {
+      "ko": "T → C → D, T ← C ← D, T ← C → D는 모두 같은 조건부 독립(T ⊥ D | C)만 만듭니다. 관측 데이터로는 원리적으로 구별할 수 없어서, 표본을 늘려도 방향이 정해지지 않습니다.",
+      "en": "T → C → D, T ← C ← D, and T ← C → D all imply the same conditional independence (T ⊥ D | C). Observational data cannot tell them apart, so more samples will not orient the edge."
+    }
+  }
+}

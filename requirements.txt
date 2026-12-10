@@ -17,6 +17,7 @@ linearmodels
 duckdb
 dowhy
 graphviz
+causal-learn
 econml
 kagglehub
 ipywidgets

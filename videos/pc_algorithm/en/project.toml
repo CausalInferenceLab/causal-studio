@@ -1,0 +1,3 @@
+source = "../../../book/causal_discovery/02_pc_algorithm_en.ipynb"
+scene_file = "scenes/scene_03_skeleton.py"
+scene_class = "Scene03Skeleton"
