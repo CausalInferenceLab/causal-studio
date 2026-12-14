@@ -76,6 +76,10 @@ project:
           file: policy_learning/policy_learning_en.ipynb
         - file: policy_learning/policy_learning_ko.ipynb
           hidden: true
+        - title: CUPED
+          file: cuped/cuped_en.ipynb
+        - file: cuped/cuped_ko.ipynb
+          hidden: true
         - title: Causal Discovery
           children:
             - title: Basics
@@ -86,7 +90,6 @@ project:
               file: causal_discovery/02_pc_algorithm_en.ipynb
             - file: causal_discovery/02_pc_algorithm_ko.ipynb
               hidden: true
-
     - title: 🎬 Videos
       file: videos_en.md
     - title: 🎬 영상 목록
