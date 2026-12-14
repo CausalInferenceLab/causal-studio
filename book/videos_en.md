@@ -48,4 +48,15 @@
     <p style="margin-top:8px; font-size:0.9rem; color:#555;">Introduces the core idea of IPW: correcting for confounding by weighting samples by the inverse of their treatment probability to estimate treatment effects.</p>
   </div>
 
+  <div style="width:45%; margin-bottom:24px; margin-right:24px;">
+    <h3 style="font-size:1rem; margin-bottom:8px;">PC Algorithm (Causal Discovery)</h3>
+    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
+      <iframe src="https://www.youtube.com/embed/hqFLP3_Hbz8"
+        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <p style="margin-top:8px; font-size:0.9rem; color:#555;">Introduces the PC algorithm, which finds a causal graph (CPDAG) from observational data alone by deleting lines with conditional independence tests and orienting arrows with colliders and Meek rules.</p>
+  </div>
+
 </div>

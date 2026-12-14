@@ -48,6 +48,10 @@ project:
               file: rdd/02_fuzzy_rdd_en.ipynb
             - file: rdd/02_fuzzy_rdd_ko.ipynb
               hidden: true
+        - title: Propensity Score Matching
+          file: PSM/psm_en.md
+        - file: PSM/psm_ko.md
+          hidden: true
         - title: IPW
           children:
             - title: Basics
@@ -66,6 +70,8 @@ project:
           file: frontdoor/frontdoor_en.ipynb
         - file: frontdoor/frontdoor_ko.ipynb
           hidden: true
+        - title: Meta-Learners
+          file: meta_learner/meta_learner_ko.ipynb
         - title: Policy Learning
           file: policy_learning/policy_learning_en.ipynb
         - file: policy_learning/policy_learning_ko.ipynb
@@ -74,7 +80,16 @@ project:
           file: cuped/cuped_en.ipynb
         - file: cuped/cuped_ko.ipynb
           hidden: true
-
+        - title: Causal Discovery
+          children:
+            - title: Basics
+              file: causal_discovery/01_discovery_basics_en.ipynb
+            - file: causal_discovery/01_discovery_basics_ko.ipynb
+              hidden: true
+            - title: PC Algorithm
+              file: causal_discovery/02_pc_algorithm_en.ipynb
+            - file: causal_discovery/02_pc_algorithm_ko.ipynb
+              hidden: true
     - title: 🎬 Videos
       file: videos_en.md
     - title: 🎬 영상 목록

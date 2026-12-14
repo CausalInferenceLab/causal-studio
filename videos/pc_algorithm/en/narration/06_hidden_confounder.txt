@@ -1,0 +1,17 @@
+Those are the four steps of the PC algorithm. Now let's look at what to watch out for.
+This result rests on a few assumptions. The one most often broken is the assumption of no hidden confounding, that is, 'we measured every confounder.'
+
+What if we hadn't recorded the year-end season?
+Let's run PC with only the other four variables.
+
+A fake line appears between ads and natural demand, because year-end, which would separate them, isn't in the data.
+All the directions disappear too. Since ads and natural demand are now directly connected, we can no longer check whether visitors is a collider.
+With no starting point for directions, Meek rules can't be used either.
+One missing variable broke not just one line, but the whole direction inference.
+
+Let's wrap up. Here is the PC algorithm in three lines.
+First, the PC algorithm finds a causal graph without experiments, using only the independence relations in the data.
+Second, it connects all variables, deletes the lines between independent pairs to build the skeleton, and sets arrow directions with colliders and Meek rules.
+Third, the result is not a single answer but a set of candidate graphs. It also needs the assumption of no hidden confounding, so the final review is up to domain knowledge.
+
+That's all for today. Thanks for watching.
