@@ -1,0 +1,26 @@
+Now let's dig into the PC algorithm itself.
+The PC algorithm can be broken into four steps. Let's start with the first two.
+At first, we suspect that every variable is directly connected to every other. Connecting all five variables gives ten undirected lines in total.
+
+Then we delete lines one by one.
+For example, on days with more ads, natural demand also tends to be high. We say the two variables move together.
+But if we compare year-end days with year-end days, and other days with other days, this tendency disappears.
+When fixing some variable makes the tendency disappear, we call the two independent, and delete that line.
+Independence is judged with a conditional independence test. We compute the probability that the correlation left after fixing appears by chance, called the p-value, and if it is greater than zero point zero five, we treat the pair as independent.
+
+First, we test without fixing anything. Every pair moves together, so no line is deleted.
+So we try fixing one variable.
+
+Fixing visitors, year-end and sales become independent. We delete the line.
+Fixing year-end, ads and natural demand become independent. We delete this line too.
+Fixing visitors, ads and sales, and natural demand and sales, become independent as well.
+
+Next, we increase the number of fixed variables to two.
+Fixing ads and natural demand together, year-end and visitors become independent. The last line is deleted.
+
+Every time we delete a line, there's something we must write down: what we fixed to make the pair independent.
+This record is called the sepset. For example, the sepset of ads and natural demand is year-end.
+
+Five of the ten lines have been deleted.
+The remaining lines match the lines of the true graph exactly.
+We call this the skeleton, and as you can see, we haven't drawn any arrows yet.
