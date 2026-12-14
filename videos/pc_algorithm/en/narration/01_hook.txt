@@ -1,0 +1,18 @@
+In causal inference, we often draw a picture like this.
+It's a causal graph: arrows showing what causes what.
+
+Once we have the graph, we decide which variables to control for, and calculate the size of the effect.
+Questions like how much ads increase sales.
+
+But who drew that graph in the first place?
+
+Causal inference methods can be broadly divided into two groups: methods that estimate causal effects, and methods that discover causal structure.
+First, effect estimation methods, such as propensity scores or RDD, assume we already know what causes what, and what to control for. On top of that, they use data to measure the size of the effect.
+Causal discovery, on the other hand, finds the graph itself from data. The PC algorithm and LiNGAM belong here, and in this video we cover the most representative one, the PC algorithm.
+
+Let's use the sales of an online shop as an example.
+There are five variables: the year-end season, ads, natural demand, site visitors, and sales. Suppose the true causal relationships look like this.
+At year-end, ads go up, and so does natural demand, meaning people who were going to buy anyway.
+Ads and natural demand both increase visitors, and visitors generate sales.
+
+The goal of the PC algorithm is to find this causal graph by looking at the data alone.
