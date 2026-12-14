@@ -70,6 +70,8 @@ project:
           file: frontdoor/frontdoor_en.ipynb
         - file: frontdoor/frontdoor_ko.ipynb
           hidden: true
+        - title: Meta-Learners
+          file: meta_learner/meta_learner_ko.ipynb
         - title: Policy Learning
           file: policy_learning/policy_learning_en.ipynb
         - file: policy_learning/policy_learning_ko.ipynb
