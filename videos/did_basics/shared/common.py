@@ -9,8 +9,11 @@ from pathlib import Path
 
 import numpy as np
 from manim import (
-    BOLD, DOWN, LEFT, NORMAL, RIGHT, UP, DashedLine, Dot, Line, Scene, Text, VGroup,
+    BOLD, DOWN, LEFT, MEDIUM, NORMAL, RIGHT, UP, DashedLine, Dot, Line, MathTex, Scene, Text, VGroup, config,
 )
+
+# v2.2 (HJ 결정 2026-12-07): 30fps 고정 — 검수는 1080p30, 최종 업로드만 4K30(-qk). 3B1B 설정과 같다.
+config.frame_rate = 30
 from manimpango import list_fonts
 from manim_timing import BeatClock
 
@@ -37,13 +40,18 @@ MEASURE_X = 4.55
 Y_BASE, Y_FROM, Y_SCALE = -2.3, 7_600, 0.00088
 
 
-def label(text, size=28, color=INK, weight=NORMAL):
-    return Text(text, font=KR, font_size=size, color=color, weight=weight)
+TEXT_SCALE = 1.25     # v2.2: 3B1B(clt) 기준 36~60에 맞춰 글자를 한 단계 키운다
+NUM_SCALE = 1.3       # 숫자는 LaTeX(CM) — Text보다 작게 보여서 조금 더 키운다
+
+
+def label(text, size=28, color=INK, weight=None):
+    weight = weight if weight is not None else MEDIUM       # 한글 라벨은 한 단계 굵게 (휴대폰 가독성)
+    return Text(text, font=KR, font_size=size * TEXT_SCALE, color=color, weight=weight)
 
 
 def numeral(value, size=38, color=INK, sign=False):
     text = f"{value:+,}" if sign else f"{value:,}"
-    return Text(text.replace("-", "−"), font=NUM, font_size=size, color=color)
+    return MathTex(text.replace(",", "{,}"), font_size=size * NUM_SCALE, color=color)   # v2.2: 숫자는 CM(3B1B 글꼴)로 통일
 
 
 def at(x, y):
@@ -59,7 +67,7 @@ def rides(x, value):
 
 
 def endpoint(x, value, color=INK, *, hollow=False, side=None, size=36, text=None, buff=0.18):
-    point = Dot(rides(x, value), radius=0.075, color=color)
+    point = Dot(rides(x, value), radius=0.09, color=color)
     if hollow:
         point.set_fill(BACKGROUND, opacity=1).set_stroke(color, width=2.6)
     side = side if side is not None else (LEFT if x <= BEFORE_X else RIGHT)
@@ -72,7 +80,7 @@ def measure(low, high, color, *, x=MEASURE_X, sign=True, size=44, note=None, not
     bottom, top = rides(x, low), rides(x, high)
     tick = 0.09 * RIGHT
     span = VGroup(Line(bottom, top), Line(bottom - tick, bottom + tick), Line(top - tick, top + tick))
-    span.set_stroke(color, width=2.6)
+    span.set_stroke(color, width=3.2)
     amount = numeral(high - low, size=size, color=color, sign=sign).next_to(span, RIGHT, buff=0.2)
     group = VGroup(span, amount)
     if note is not None:
@@ -91,10 +99,12 @@ def measure(low, high, color, *, x=MEASURE_X, sign=True, size=44, note=None, not
 
 def estimate(value, color=INK, *, text=None):
     path = DashedLine(rides(BEFORE_X, TREAT_BEFORE), rides(AFTER_X, value),
-                      dash_length=0.16, dashed_ratio=0.55, color=color, stroke_width=3.4)
+                      dash_length=0.18, dashed_ratio=0.55, color=color, stroke_width=4.4)
     point = endpoint(AFTER_X, value, color, hollow=True, text=text, buff=0.34)   # 점선 끝 숫자는 점선에서 더 띄운다
     if 0 < TREAT_AFTER - value < 700:          # 실제 12,000 라벨과 붙지 않게 살짝 내린다
         point[1].shift(DOWN * 0.2 * (700 - (TREAT_AFTER - value)) / 700)
+    elif TREAT_AFTER - value <= 0:             # 실제 값과 같아지면 숫자가 겹치므로 점선 쪽 숫자는 숨긴다
+        point[1].set_opacity(0)
     return path, point
 
 
@@ -107,16 +117,16 @@ class Chart:
             label("기획전 전 2주", 24, MUTED).move_to(at(BEFORE_X, -2.95)),
             label("기획전 2주", 24, MUTED).move_to(at(AFTER_X, -2.95)),
         )
-        self.unit = label("예약 건수 (2주 합계)", 22, MUTED).move_to(at(-6.75, 2.75), aligned_edge=LEFT)
+        self.unit = label("예약 건수 (2주 합계)", 22, MUTED).move_to(at(-6.75, 2.3), aligned_edge=LEFT)   # v2.2: 큰 부제와 겹치지 않게
         self.frame = VGroup(self.time_rule, self.dates, self.unit)
 
-        self.treated_line = Line(rides(BEFORE_X, TREAT_BEFORE), rides(AFTER_X, TREAT_AFTER), color=INK, stroke_width=4)
+        self.treated_line = Line(rides(BEFORE_X, TREAT_BEFORE), rides(AFTER_X, TREAT_AFTER), color=INK, stroke_width=5)
         self.treated_from = endpoint(BEFORE_X, TREAT_BEFORE)
         self.treated_to = endpoint(AFTER_X, TREAT_AFTER)
         self.treated_name = label("참여 매장 100곳", 26).move_to(at(-1.0, vy(11_000) + 0.55)).rotate(0.12)
         self.treated = VGroup(self.treated_line, self.treated_from, self.treated_to, self.treated_name)
 
-        self.control_line = Line(rides(BEFORE_X, CONTROL_BEFORE), rides(AFTER_X, CONTROL_AFTER), color=CONTROL, stroke_width=4)
+        self.control_line = Line(rides(BEFORE_X, CONTROL_BEFORE), rides(AFTER_X, CONTROL_AFTER), color=CONTROL, stroke_width=5)
         self.control_from = endpoint(BEFORE_X, CONTROL_BEFORE, CONTROL)
         self.control_to = endpoint(AFTER_X, CONTROL_AFTER, CONTROL)
         self.control_name = label("참여하지 않은 매장 100곳", 26, CONTROL).move_to(at(-1.0, vy(8_500) - 0.5)).rotate(0.06)
@@ -132,7 +142,7 @@ def goal_card():
     return VGroup(label("오늘 구할 값", 26, MUTED), label("순증분", 40, EFFECT, BOLD)).arrange(RIGHT, buff=0.3).to_edge(UP, buff=0.4)
 
 
-def top_text(text, size=34, color=INK, weight=NORMAL):
+def top_text(text, size=34, color=INK, weight=None):
     return label(text, size, color, weight).to_edge(UP, buff=0.42)
 
 

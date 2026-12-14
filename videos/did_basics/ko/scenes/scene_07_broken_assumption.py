@@ -37,7 +37,7 @@ def did_box():
 
 def gap_text():
     return VGroup(label("진짜 효과보다", 24, WARN), numeral(NET_EFFECT - true_effect(1_600), 34, WARN, sign=True),
-                  label("더 크게 말한 셈", 24, WARN)).arrange(RIGHT, buff=0.15)
+                  label("부풀려진 셈", 24, WARN)).arrange(RIGHT, buff=0.15)
 
 
 def end_state():
@@ -57,7 +57,7 @@ def end_state():
     did = did_box()
     gap = gap_text().next_to(did, RIGHT, buff=0.35)
     title = top_text("답은 가정만큼만 정확하다", 36, INK, BOLD)
-    return VGroup(c.time_rule, c.unit, c.treated, c.control, growth, line, bar, track, ends, name, knob, read, did, gap, title)
+    return VGroup(c.time_rule, c.treated, c.control, growth, line, bar, track, ends, name, knob, read, did, gap, title)
 
 
 class BrokenAssumption(BasicsScene):
@@ -94,7 +94,7 @@ class BrokenAssumption(BasicsScene):
         knob = always_redraw(lambda: Dot(at(slider_x(g.get_value()), SY), radius=0.11, color=INK))
         read = always_redraw(lambda: numeral(round(g.get_value() / 10) * 10, 24, INK).next_to(at(slider_x(g.get_value()), SY), UP, buff=0.18))
         with self.clock.beat():
-            self.play(FadeOut(c.dates), Create(track), FadeIn(ends), FadeIn(name), FadeIn(knob), FadeIn(read), run_time=1.0)
+            self.play(FadeOut(c.dates), FadeOut(c.unit), Create(track), FadeIn(ends), FadeIn(name), FadeIn(knob), FadeIn(read), run_time=1.0)
             self.play(FadeIn(bar), run_time=0.8)
 
         did = did_box()

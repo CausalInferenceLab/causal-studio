@@ -58,7 +58,7 @@ class PreTrends(BasicsScene):
             self.play(Create(split), FadeIn(start_tag), FadeIn(top_text("기획전 전 8주를 펼쳐 보면", 34)), run_time=1.0)
             self.wait(2.0)
             seen = label("기획전 전: 볼 수 있다", 26, INK).move_to(at((XS[0] + XS[7]) / 2, 0.2))
-            unseen = VGroup(label("?", 48, INK, BOLD), label("참여하지 않았더라면:\n볼 수 없다", 22, MUTED)).arrange(DOWN, buff=0.15)
+            unseen = VGroup(label("?", 48, INK, BOLD), label("참여하지 않았더라면:\n볼 수 없다", 17, MUTED)).arrange(DOWN, buff=0.15)
             unseen.move_to(at((XS[8] + XS[9]) / 2, 0.2))
             self.play(FadeIn(unseen), run_time=0.8)
             self.wait(1.5)
@@ -88,7 +88,7 @@ class PreTrends(BasicsScene):
         broken_tag = label("기획전 전부터 간격이 벌어졌다면?", 24, WARN).move_to(at(-2.6, 1.95))
         area = Rectangle(width=XS[9] - XS[8] + 0.9, height=4.6).move_to(at((XS[8] + XS[9]) / 2, -0.1))
         area.set_stroke(width=0).set_fill(WARN, 0.12)
-        event = label("같은 기간\n참여 매장에만\n다른 행사?", 22, WARN).move_to(at((XS[8] + XS[9]) / 2, -1.65))
+        event = label("같은 기간\n참여 매장에만\n다른 행사?", 18, WARN).move_to(at((XS[8] + XS[9]) / 2, -1.65))
         with self.clock.beat():
             self.play(FadeOut(steady), Create(broken), FadeIn(broken_tag), run_time=1.6)
             self.wait(3.0)

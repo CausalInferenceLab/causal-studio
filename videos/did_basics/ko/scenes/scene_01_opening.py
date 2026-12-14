@@ -15,7 +15,7 @@ class Opening(BasicsScene):
         unit = label("건", 64, EFFECT, BOLD).next_to(big, RIGHT, buff=0.18, aligned_edge=DOWN)
         head = VGroup(big, unit).move_to(UP * 0.5)
         caption = label("기획전 뒤 늘어난 예약", 36, MUTED).next_to(head, UP, buff=0.4)
-        question = label("그대로 기획전 성과라고 불러도 될까?", 40, INK).next_to(head, DOWN, buff=0.7)
+        question = label("그대로 기획전 성과라고 써도 될까?", 40, INK).next_to(head, DOWN, buff=0.7)
 
         with self.clock.beat():
             self.play(FadeIn(caption, shift=UP * 0.1), FadeIn(head, scale=0.85), run_time=1.0)

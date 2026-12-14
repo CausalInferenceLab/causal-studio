@@ -39,8 +39,9 @@ def shrink(core):
 
 
 def token(text, color=INK, size=46):
-    from manim import Text
-    return Text(text, font=NUM, font_size=size, color=color)
+    from manim import MathTex
+    tex = text.replace(",", "{,}").replace("−", "-")
+    return MathTex(tex, font_size=size * 1.3, color=color)            # v2.2: 숫자 식도 CM
 
 
 def formula_parts():

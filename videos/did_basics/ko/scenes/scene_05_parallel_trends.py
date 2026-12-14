@@ -53,7 +53,9 @@ class ParallelTrends(BasicsScene):
             self.wait(1.0)
             self.play(Create(guide), run_time=0.7)
             self.cue("swoosh")
-            self.play(TransformFromCopy(slope, moved), TransformFromCopy(growth, lifted), run_time=2.2)
+            self.play(TransformFromCopy(slope, moved),
+                      TransformFromCopy(VGroup(growth[0], growth[1][0], growth[1][1]), VGroup(lifted[0], lifted[1][0], lifted[1][1])),
+                      run_time=2.2)
             self.wait(2.0)
             self.play(FadeIn(point, scale=0.8), run_time=0.7)
             self.play(Create(path), FadeOut(moved), FadeOut(guide), run_time=1.2)

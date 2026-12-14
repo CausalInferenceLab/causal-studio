@@ -60,6 +60,7 @@ def main():
     parser.add_argument("--scripts", nargs="+", required=True)
     parser.add_argument("--build", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--saturation", type=float, default=1.0, help="1.15 = 채도 +15%% (영상 재인코딩)")
     args = parser.parse_args()
     assert len(args.scene_videos) == len(args.scripts)
 
@@ -100,8 +101,14 @@ def main():
             mix.append(f"[s{k}]")
         graph = ";".join(labels + chains + [
             f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,alimiter=limit=0.95[out]"])
-        run(["ffmpeg", "-y", *inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[out]",
-             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", args.output])
+        if args.saturation != 1.0:
+            # v2.2: 3B1B는 출력 때 채도를 올린다(1.5). 우리 팔레트는 이미 선명해서 +15%만.
+            graph += f";[0:v]eq=saturation={args.saturation}[vid]"
+            video = ["-map", "[vid]", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p"]
+        else:
+            video = ["-map", "0:v", "-c:v", "copy"]
+        run(["ffmpeg", "-y", *inputs, "-filter_complex", graph, *video, "-map", "[out]",
+             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{total:.3f}", args.output])
     print(json.dumps({"output": args.output, "duration": total, "sfx": len(events),
                       "by_type": {n: sum(1 for _, x in events if x == n) for n in SFX_PEAK}}, ensure_ascii=False))
 
