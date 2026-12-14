@@ -48,6 +48,12 @@ project:
               file: rdd/02_fuzzy_rdd_en.ipynb
             - file: rdd/02_fuzzy_rdd_ko.ipynb
               hidden: true
+        - title: Backdoor Adjustment
+          children:
+            - title: Basics
+              file: backdoor/01_backdoor_adjustment_ko.ipynb
+            - title: Backdoor Criterion
+              file: backdoor/02_backdoor_criterion_ko.ipynb
         - title: Propensity Score Matching
           file: PSM/psm_en.md
         - file: PSM/psm_ko.md
