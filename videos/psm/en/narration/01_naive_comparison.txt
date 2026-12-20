@@ -1,0 +1,31 @@
+A gym runs a three-month personal training program.
+
+There are twenty overweight members. Ten of them signed up for personal training, and the other ten exercised on their own.
+
+The goal is to bring BMI below 25. BMI is weight divided by height squared, so people of different heights can be compared on the same scale. The World Health Organization treats a BMI of 25 or more as overweight.
+
+Let's look at the results after three months. In the training group, 50 percent reached the goal. In the no-training group, 60 percent did.
+
+The training group is 10 percentage points lower. So does personal training actually not work?
+
+The answer lies in who signed up.
+
+Let's line the members up by their starting BMI. The higher someone's BMI, and the more urgent their need to lose weight, the more likely they were to sign up. The average starting BMI is 26.7 in the training group, and 26.1 in the no-training group.
+
+People who start with a high BMI find it hard to get below 25, however hard they work.
+
+For example, someone who starts at 27.7 has to lose 2.7 to reach the goal.
+
+Someone who starts at 25.3 only has to lose 0.3.
+
+The two groups started from different lines.
+
+A variable that affects both who gets the treatment and how the outcome turns out is called a confounder. In this example, starting BMI is the confounder.
+
+With a confounder in play, the effect of training gets mixed up with the difference in starting lines, so a simple comparison cannot tell us what training does.
+
+A randomized controlled trial, or RCT, would not have this problem. If training is assigned at random, the starting lines become similar on their own.
+
+But in the gym records, members decided for themselves whether to sign up. So we have to line up the starting points ourselves.
+
+How can we do that?

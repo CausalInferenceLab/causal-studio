@@ -1,0 +1,13 @@
+Does sending a discount coupon increase sales?
+
+Does a new drug help patients recover faster?
+
+Does signing up for personal training help people lose more weight?
+
+Questions like this, "if we apply this, will the outcome improve?", are everywhere.
+
+The surest answer comes from an experiment that splits people at random.
+
+But in practice, what we usually have is a record of what people chose for themselves.
+
+Today we will see how to build a fair comparison from records like these. The method is called propensity score matching, or PSM.

@@ -1,0 +1,25 @@
+The three trainees who started at 27.1, 27.4, and 27.7 have no partner. Nobody in the no-training group started above 26.8.
+
+Forcing them into pairs with people at 26.8 would bring back a comparison with different starting lines.
+
+So we decide in advance how far apart two people can be and still count as a pair. This limit is called a caliper.
+
+Put simply, if the propensity scores are within this range, they can be paired. If they are farther apart, they cannot.
+
+The most common choice is 0.2 times the standard deviation of the propensity score on the logit scale. The logit rescales probabilities so that differences near either end can be compared fairly.
+
+A caliper comes at a price. People without a partner drop out of the analysis.
+
+So the plus 29 points we found is an answer about the seven matched trainees, not about everyone who signed up.
+
+The effect on everyone who signed up is called the ATT. It is usually what we wanted to know.
+
+The effect on the people who were matched is called the ATM. It is what we actually answer once a caliper is used.
+
+These data cannot tell us how much training helps the three people with the highest BMI, because there is nobody to compare them with.
+
+This example was generated from a known rule: everyone's BMI falls by 1.3 over three months, and training takes off another 0.3. So we can check the true answer.
+
+These three did not get below 25 even with training. So the effect on all ten trainees is plus 20 points, smaller than the plus 29 points for the seven.
+
+Stretching the result for seven people to all ten would be wrong. That is why a report should say how many people were matched, and who was left out.

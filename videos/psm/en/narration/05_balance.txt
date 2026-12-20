@@ -1,0 +1,17 @@
+Matching is not the end. Before estimating the effect, we need to check, one by one, whether the two groups really are similar.
+
+The usual measure is the standardized mean difference, or SMD.
+
+The SMD tells us how many standard deviations apart the two group means are. Because we divide by a standard deviation, the units cancel out, so BMI and age can be judged on the same scale.
+
+In our example, the SMD for starting BMI is about 0.9 before matching. The two groups started from very different lines.
+
+After matching, the two people in each pair have the same starting BMI, so the SMD drops to 0.
+
+An SMD below 0.1 is usually taken as similar enough.
+
+If some characteristic still has an SMD above 0.1, we fix the balance again, still without looking at the outcome.
+
+For example, we can improve the propensity score model, match exactly on that characteristic, or include it in a regression when estimating the effect, to adjust for the remaining difference.
+
+Only once balance is confirmed do we move on to the last step, estimating the effect. The plus 29 points we saw earlier is a number we can trust only after this check.

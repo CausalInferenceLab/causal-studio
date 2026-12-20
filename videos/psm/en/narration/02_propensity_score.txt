@@ -1,0 +1,23 @@
+The most intuitive way is to compare only people with the same characteristics. A trainee who started at a BMI of 26.5 should be compared with a non-trainee who also started at 26.5.
+
+The problem is that there is more than one characteristic. Besides starting BMI, there is age, sex, usual activity level, diet, sleep, and much more. Finding a partner who matches on every one of these is almost impossible.
+
+The key to this problem is the propensity score. It sums up many characteristics in a single number.
+
+The propensity score is the probability that a person with these characteristics signs up for training.
+
+For example, a propensity score of 0.3 means that out of ten members like this, about three sign up.
+
+We estimate this probability with a statistical model, from the members' characteristics and whether they actually signed up. The usual choice is logistic regression, which predicts the probability of a yes-or-no event.
+
+Think of two people, A and B, who both have a propensity score of 0.3.
+
+A has a slightly higher BMI and is younger. B has a slightly lower BMI and is older. Their characteristics differ, but both have the same 30 percent chance of signing up.
+
+If we gather many people like this, who actually signed up among them looks as if it were decided by drawing lots.
+
+Two groups split by drawing lots end up with similar characteristics. So comparing people with the same propensity score lets us imitate a randomized experiment inside observational data.
+
+There is one condition, though. Every characteristic that influenced signing up must be in the records. Anything that was not recorded cannot be part of the propensity score.
+
+We will come back to this condition at the end. First, let's apply the idea to the gym data.

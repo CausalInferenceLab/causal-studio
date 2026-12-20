@@ -1,0 +1,29 @@
+Pairing up people with similar propensity scores and comparing them is called propensity score matching, or PSM. It works in four steps.
+
+First, estimate each person's probability of signing up for training: the propensity score.
+
+Second, for each trainee, pick the non-trainee with the closest propensity score as their partner.
+
+Third, check, characteristic by characteristic, whether the matched groups really are similar. If not, go back to step one.
+
+Fourth, compare the share reaching the goal in the two matched groups.
+
+There is one rule you must keep. Do not look at the outcome until step three is done.
+
+If you keep changing how you match while watching the outcome, you will end up, without meaning to, picking the method that gives the answer you hoped for. It is the same reason a clinical trial does not reassign patients after seeing the results.
+
+Now let's apply this to the twenty members. In this example, only starting BMI decides who signs up, so people with the same starting BMI have the same propensity score.
+
+Joining people with the same propensity score gives seven pairs in all.
+
+A non-trainee can be a partner only once, so some non-trainees are left without a partner too. Our question is whether training helped the people who signed up, so it is fine to leave some non-trainees out of the comparison.
+
+In the seven pairs, the average starting BMI is now 26.3 in both groups. The starting lines are lined up.
+
+Only now do we open the outcome. Five of the seven trainees, 71 percent, reached the goal. Three of the seven non-trainees, 43 percent, did.
+
+The difference is two people out of seven, about plus 29 percentage points. Compared with minus 10 points from the simple comparison, the conclusion has flipped.
+
+But before we draw a conclusion, look at the picture again. Three trainees found no partner.
+
+Why were they left out, and how does leaving them out affect the result?

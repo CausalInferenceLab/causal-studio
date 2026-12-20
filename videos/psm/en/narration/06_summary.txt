@@ -1,0 +1,31 @@
+Let's sum up the story so far.
+
+In the simple comparison, the training group's success rate was 10 percentage points lower, so training seemed not to work.
+
+But people with a higher BMI were more likely to sign up, so the two groups started from different lines.
+
+When we used the propensity score to pair people with similar starting lines and compared again, the trainees came out about 29 percentage points higher.
+
+With the same data, the conclusion can flip depending on who we compare with whom.
+
+There are three things to remember.
+
+First, when starting lines differ, a simple comparison can mislead. The propensity score rolls many characteristics into one number, so we can compare people who started from a similar line.
+
+Second, do not look at the outcome until matching and the balance check are done. This keeps us from choosing a method to fit the conclusion we hoped for.
+
+Third, say whom the answer is about. People without a partner drop out, so report how many were matched and who was left out.
+
+Let's recall the condition from earlier. PSM can only line up characteristics that were recorded.
+
+If something missing from the records, such as how determined someone is to lose weight, affects both signing up and losing weight, the two groups can still start from different lines, even with the same propensity score.
+
+So whenever you look at a PSM result, always ask whether every important characteristic that affects the outcome was recorded.
+
+PSM cannot fully replace a randomized experiment. But when an experiment is hard to run, it is a good starting point for a fair comparison.
+
+One last question to think about. PSM leaves out anyone who finds no partner.
+
+Could we line up the starting lines while keeping everyone in the analysis?
+
+In the next video, we will answer this question. Instead of pairing people up with the propensity score, we give them weights. The method is called inverse probability weighting, or IPW.

@@ -1,0 +1,3 @@
+source = "../../../book/PSM/psm_ko.md"
+scene_file = "scenes/scene_00_intro.py"
+scene_class = "Intro"
