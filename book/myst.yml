@@ -70,6 +70,10 @@ project:
           file: frontdoor/frontdoor_en.ipynb
         - file: frontdoor/frontdoor_ko.ipynb
           hidden: true
+        - title: Double Machine Learning
+          children:
+            - title: 1. 잔차화의 수학
+              file: DML/01_dml_math_ko.ipynb
         - title: Meta-Learners
           file: meta_learner/meta_learner_ko.ipynb
         - title: Policy Learning
