@@ -14,3 +14,4 @@ causal-learn
 econml
 scikit-uplift
 kagglehub
+cvxpy
